@@ -1,0 +1,74 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int d;
+    struct node *next;
+};
+
+struct node *create() {
+    struct node *head = (struct node *)malloc(sizeof(struct node));
+    head->next = NULL;
+    return head;
+}
+
+void insert(struct node *head, int e) {
+    struct node *last = head;
+    while (last->next != NULL) {
+        last = last->next;
+    }
+    struct node *new = (struct node *)malloc(sizeof(struct node));
+    new->d = e;
+    new->next = NULL;
+    last->next = new;
+}
+
+void display(struct node *head) {
+    struct node *temp = head->next; 
+    while (temp != NULL) {
+        printf("%d ", temp->d);
+        temp = temp->next;
+    }
+    printf("\n");
+}
+
+struct node *swap(struct node *head) {
+    struct node *dummy = (struct node *)malloc(sizeof(struct node));
+    dummy->next = head->next;
+    struct node *pre = dummy;
+
+    while (pre->next && pre->next->next) {
+        struct node *first = pre->next;
+        struct node *second = first->next;
+
+        first->next = second->next;
+        second->next = first;
+        pre->next = second;
+        
+        pre = first;
+    }
+
+    head->next = dummy->next; 
+    free(dummy);
+    return head;
+}
+
+int main() {
+    struct node *head = create();
+    int i;
+    for(i=1;i<=6;i++)
+    {
+    insert(head, i);
+    }
+    
+
+    printf("ORIGINAL LIST: ");
+    display(head);
+
+    swap(head);
+
+    printf("SWAPPED LIST: ");
+    display(head);
+
+    return 0;
+}
